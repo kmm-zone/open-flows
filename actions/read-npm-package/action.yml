@@ -1,6 +1,6 @@
 name: Read npm package
 description: Reads name and version from package.json and works out the npm dist-tag for the release.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   directory:

@@ -3,7 +3,7 @@ description: >-
   Checks whether an exact version of a package is already published, so a re-run can finish
   without trying to upload it again. Supports pub.dev, npm, PyPI, crates.io, RubyGems,
   Maven Central and WordPress.org.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   registry:

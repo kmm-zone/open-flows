@@ -2,7 +2,7 @@ name: Check version
 description: >-
   Reads a plain version file or supported package manifest and compares it with the newest semver tag.
   bumped=true means the version is higher than every tag (safe to release).
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   version-file:

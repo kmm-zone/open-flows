@@ -6,9 +6,9 @@
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
-| `RUBYGEMS_API_KEY` | yes (not for `dry_run`) – scope *Push rubygem* |
+| Secret             | Required                                       |
+| ------------------ | ---------------------------------------------- |
+| `RUBYGEMS_API_KEY` | yes (not for `dry_run`) – scope _Push rubygem_ |
 
 ## Caller workflow
 
@@ -22,7 +22,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-rubygems.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-rubygems.yml@v1
     with:
       ruby_version: "3.4"
       test_command: bundle exec rake
@@ -34,14 +34,14 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ruby_version` | string | `3.4` | Ruby version |
-| `gemspec` | string | *(empty)* | Gemspec file name (empty = the single *.gemspec in working_directory) |
-| `run_tests` | boolean | `true` | Run the test command |
-| `test_command` | string | `bundle exec rake` | Test command |
-| `host` | string | `https://rubygems.org` | Gem host |
-| `dry_run` | boolean | `false` | Build the gem but do not push it |
+| Input          | Type    | Default                | Description                                                            |
+| -------------- | ------- | ---------------------- | ---------------------------------------------------------------------- |
+| `ruby_version` | string  | `3.4`                  | Ruby version                                                           |
+| `gemspec`      | string  | _(empty)_              | Gemspec file name (empty = the single \*.gemspec in working_directory) |
+| `run_tests`    | boolean | `true`                 | Run the test command                                                   |
+| `test_command` | string  | `bundle exec rake`     | Test command                                                           |
+| `host`         | string  | `https://rubygems.org` | Gem host                                                               |
+| `dry_run`      | boolean | `false`                | Build the gem but do not push it                                       |
 
 ## Notes
 

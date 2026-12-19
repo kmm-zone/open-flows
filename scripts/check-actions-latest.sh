@@ -22,7 +22,7 @@ total=0
 while read -r spec; do
   repo=$(cut -d/ -f1-2 <<< "${spec%@*}")
   ref="${spec#*@}"
-  if [ "$repo" = "KMM-ZONE/open-flows" ]; then continue; fi # managed by scripts/update-version.sh
+  if [ "$repo" = "kmm-zone/open-flows" ]; then continue; fi # managed by scripts/update-version.sh
   total=$((total + 1))
   if [ -z "${CACHE[$repo]:-}" ]; then CACHE[$repo]=$(latest_release "$repo"); fi
   read -r ltag lsha <<< "${CACHE[$repo]}"

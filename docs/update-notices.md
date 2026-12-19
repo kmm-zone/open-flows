@@ -8,7 +8,7 @@ It is only a note. It never creates an annotation or a warning, never fails a ru
 
 ## What it looks like
 
-> ### ℹ️ Update available: KMM-ZONE/open-flows
+> ### ℹ️ Update available: kmm-zone/open-flows
 >
 > This workflow runs **v1.0.0**.
 >
@@ -35,7 +35,7 @@ An unknown value behaves like `all`.
 ```yaml
 jobs:
   publish:
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     with:
       inform_new_version: major-only
 ```
@@ -49,7 +49,7 @@ How you write the `uses:` line decides what is worth telling you:
 | `@v1` (the moving alias)                 | only a **new major version**, with the exact change to make (`@v1` → `@v2`). Patch and minor releases reach you automatically on your next fresh run, so they are never reported |
 | `@v1.1.0` (an exact tag) or a commit SHA | patch, minor and major releases, as selected by `inform_new_version`                                                                                                             |
 
-> ### ℹ️ New major version of KMM-ZONE/open-flows
+> ### ℹ️ New major version of kmm-zone/open-flows
 >
 > This workflow runs **v1.2.0**. Your `uses:` line references `@v1`.
 >
@@ -70,7 +70,7 @@ If your workflow file cannot be read (for example `permissions: {}`), the notice
 - **The running version** is the exact tag the workflow's actions were called with (`github.action_ref`). The release process keeps those references equal to `VERSION`, so there is nothing extra to configure, and it works the same whether you call the workflow by alias, by tag or by commit SHA. If you call the _action_ directly by commit SHA, branch or alias, the version is unknown: pass `current-version` yourself.
 - **Newer** means a newer _stable_ release. Pre-release tags are ignored.
 - You can be shown two lines at once: the newest release inside your major (a minor or patch update) and the newest major version. A hotfix on an older major never hides a new major.
-- The check is a single `git ls-remote --tags` against `github.com/KMM-ZONE/open-flows`, plus one API call for your own workflow file when there is something to report. If nothing newer exists, or `inform_new_version` is `none`, no API call is made. No data about you or your repository leaves GitHub, and if GitHub cannot be reached the step ends silently.
+- The check is a single `git ls-remote --tags` against `github.com/kmm-zone/open-flows`, plus one API call for your own workflow file when there is something to report. If nothing newer exists, or `inform_new_version` is `none`, no API call is made. No data about you or your repository leaves GitHub, and if GitHub cannot be reached the step ends silently.
 
 ## In your own workflows
 

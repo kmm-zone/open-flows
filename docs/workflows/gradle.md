@@ -27,11 +27,11 @@ version=1.2.3
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
-| `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `SIGNING_KEY`, `SIGNING_PASSWORD` | for Maven Central |
-| `SIGNING_KEY_ID` | optional |
-| `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET` | for the Plugin Portal (`publish_task: publishPlugins`) |
+| Secret                                                                                | Required                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD`, `SIGNING_KEY`, `SIGNING_PASSWORD` | for Maven Central                                      |
+| `SIGNING_KEY_ID`                                                                      | optional                                               |
+| `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET`                                         | for the Plugin Portal (`publish_task: publishPlugins`) |
 
 They are handed to Gradle as `ORG_GRADLE_PROJECT_mavenCentralUsername`, `…mavenCentralPassword`, `…signingInMemoryKey`, `…signingInMemoryKeyId`, `…signingInMemoryKeyPassword`, plus `GRADLE_PUBLISH_KEY` / `GRADLE_PUBLISH_SECRET`.
 
@@ -49,7 +49,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-gradle.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-gradle.yml@v1
     with:
       java_version: "17"
       test_task: check
@@ -63,29 +63,29 @@ jobs:
 Gradle Plugin Portal:
 
 ```yaml
-    with:
-      publish_task: publishPlugins
-    secrets:
-      GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
-      GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+with:
+  publish_task: publishPlugins
+secrets:
+  GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
+  GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
 ```
 
 ## Inputs
 
 Plus the [common inputs](../conventions.md#common-inputs); this workflow has no `skip_if_published`.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `runner` | string | `ubuntu-26.04` | Runner label. Kotlin Multiplatform libraries with Apple targets need macos-latest |
-| `java_version` | string | `17` | JDK version |
-| `java_distribution` | string | `temurin` | JDK distribution |
-| `project_path` | string | *(empty)* | Gradle project path used to read the version, e.g. ':library' (empty = root project) |
-| `run_tests` | boolean | `true` | Run the test task before publishing |
-| `test_task` | string | `check` | Gradle task that builds and tests |
-| `publish_task` | string | `publishAndReleaseToMavenCentral` | Gradle task that publishes (publishAndReleaseToMavenCentral \| publishToMavenCentral \| publishPlugins \| publish) |
-| `dry_run_task` | string | `publishToMavenLocal` | Task run instead of publish_task when dry_run is true |
-| `gradle_args` | string | *(empty)* | Extra arguments for the publish command |
-| `dry_run` | boolean | `false` | Run dry_run_task instead of publishing |
+| Input               | Type    | Default                           | Description                                                                                                        |
+| ------------------- | ------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `runner`            | string  | `ubuntu-26.04`                    | Runner label. Kotlin Multiplatform libraries with Apple targets need macos-latest                                  |
+| `java_version`      | string  | `17`                              | JDK version                                                                                                        |
+| `java_distribution` | string  | `temurin`                         | JDK distribution                                                                                                   |
+| `project_path`      | string  | _(empty)_                         | Gradle project path used to read the version, e.g. ':library' (empty = root project)                               |
+| `run_tests`         | boolean | `true`                            | Run the test task before publishing                                                                                |
+| `test_task`         | string  | `check`                           | Gradle task that builds and tests                                                                                  |
+| `publish_task`      | string  | `publishAndReleaseToMavenCentral` | Gradle task that publishes (publishAndReleaseToMavenCentral \| publishToMavenCentral \| publishPlugins \| publish) |
+| `dry_run_task`      | string  | `publishToMavenLocal`             | Task run instead of publish_task when dry_run is true                                                              |
+| `gradle_args`       | string  | _(empty)_                         | Extra arguments for the publish command                                                                            |
+| `dry_run`           | boolean | `false`                           | Run dry_run_task instead of publishing                                                                             |
 
 ## Notes
 

@@ -2,7 +2,7 @@ name: Verify tag matches version
 description: >-
   On tag runs, fail unless the git tag equals tag-prefix + the version
   (or every version when several are given). On branch runs it does nothing.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   version:

@@ -1,6 +1,6 @@
 name: Delete tag and release
 description: Deletes a GitHub Release and its associated git tag.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   tag:

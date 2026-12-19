@@ -128,7 +128,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: KMM-ZONE/open-flows/actions/setup-node-project@v1.3.4
+        uses: kmm-zone/open-flows/actions/setup-node-project@v1.3.4
         with:
           node-version: ${{ inputs.node_version }}
           package-manager: ${{ inputs.package_manager }}
@@ -138,13 +138,13 @@ jobs:
 
       - name: Read package metadata
         id: meta
-        uses: KMM-ZONE/open-flows/actions/read-npm-package@v1.3.4
+        uses: kmm-zone/open-flows/actions/read-npm-package@v1.3.4
         with:
           directory: ${{ inputs.working_directory }}
           dist-tag: ${{ inputs.dist_tag }}
 
       - name: Verify tag matches package version
-        uses: KMM-ZONE/open-flows/actions/verify-tag@v1.3.4
+        uses: kmm-zone/open-flows/actions/verify-tag@v1.3.4
         with:
           version: ${{ steps.meta.outputs.version }}
           tag-prefix: ${{ inputs.tag_prefix }}
@@ -157,7 +157,7 @@ jobs:
           exit 1
 
       - name: Check credentials
-        uses: KMM-ZONE/open-flows/actions/require-secrets@v1.3.4
+        uses: kmm-zone/open-flows/actions/require-secrets@v1.3.4
         with:
           enabled: ${{ !inputs.dry_run && inputs.publish_to_npmjs }}
           secrets: |
@@ -192,7 +192,7 @@ jobs:
       - name: Check whether this version is already published
         id: exists
         if: ${{ inputs.skip_if_published && inputs.publish_to_npmjs }}
-        uses: KMM-ZONE/open-flows/actions/registry-version-exists@v1.3.4
+        uses: kmm-zone/open-flows/actions/registry-version-exists@v1.3.4
         with:
           registry: npm
           name: ${{ steps.meta.outputs.name }}
@@ -243,7 +243,7 @@ jobs:
 
       - name: Install dependencies
         if: ${{ steps.plan.outputs.any == 'true' }}
-        uses: KMM-ZONE/open-flows/actions/install-node-deps@v1.3.4
+        uses: kmm-zone/open-flows/actions/install-node-deps@v1.3.4
         with:
           package-manager: ${{ inputs.package_manager }}
           directory: ${{ inputs.install_directory }}
@@ -319,7 +319,7 @@ jobs:
       - name: Set result
         id: result
         if: ${{ always() }}
-        uses: KMM-ZONE/open-flows/actions/set-published@v1.3.4
+        uses: kmm-zone/open-flows/actions/set-published@v1.3.4
         with:
           outcomes: |
             ${{ steps.publish.outcome }}
@@ -328,6 +328,6 @@ jobs:
       - name: New version notice
         if: ${{ always() }}
         continue-on-error: true
-        uses: KMM-ZONE/open-flows/actions/new-version-notice@v1.3.4
+        uses: kmm-zone/open-flows/actions/new-version-notice@v1.3.4
         with:
           level: ${{ inputs.inform_new_version }}

@@ -18,7 +18,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-python.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-python.yml@v1
     with:
       python_version: "3.12"
       run_tests: false # the old pipeline had no test step
@@ -48,7 +48,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-flutter.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-flutter.yml@v1
     with:
       runner: macos-15
       check_format: true
@@ -82,7 +82,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     with:
       node_version: "24"
       provenance: true

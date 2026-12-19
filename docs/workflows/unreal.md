@@ -22,7 +22,7 @@ jobs:
   package:
     permissions:
       contents: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-unreal.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-unreal.yml@v1
     with:
       runner_labels: '["self-hosted","windows","unreal"]'
       engine_path: "C:/Program Files/Epic Games/UE_5.6"
@@ -36,14 +36,14 @@ Several engine versions – one call per runner/engine pair:
 jobs:
   ue56:
     permissions: { contents: write }
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-unreal.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-unreal.yml@v1
     with:
       runner_labels: '["self-hosted","ue56"]'
       engine_path: /opt/UE_5.6
       engine_version: "5.6"
   ue57:
     permissions: { contents: write }
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-unreal.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-unreal.yml@v1
     with:
       runner_labels: '["self-hosted","ue57"]'
       engine_path: /opt/UE_5.7
@@ -54,17 +54,17 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs); `skip_if_published` and `working_directory` do not apply.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `runner_labels` | string | `["self-hosted"]` | JSON array of runner labels, e.g. ["self-hosted","windows","unreal"] |
-| `engine_path` | string | **required** | Unreal Engine root on the runner (the folder that contains Engine/), e.g. C:/Program Files/Epic Games/UE_5.6 |
-| `engine_version` | string | *(empty)* | Engine version label used in the zip name, e.g. 5.6 |
-| `uplugin` | string | *(empty)* | Path to the .uplugin relative to the repo root (empty = the first .uplugin found) |
-| `target_platforms` | string | `Win64` | BuildPlugin -TargetPlatforms value, '+' separated (e.g. Win64+Linux) |
-| `extra_args` | string | *(empty)* | Extra arguments appended to the BuildPlugin command |
-| `lfs` | boolean | `false` | Fetch Git LFS files |
-| `github_release` | boolean | `true` | Attach the zip to the GitHub Release of the tag (needs the gh CLI on the runner) |
-| `dry_run` | boolean | `false` | Build and zip, but do not touch the GitHub Release |
+| Input              | Type    | Default           | Description                                                                                                  |
+| ------------------ | ------- | ----------------- | ------------------------------------------------------------------------------------------------------------ |
+| `runner_labels`    | string  | `["self-hosted"]` | JSON array of runner labels, e.g. ["self-hosted","windows","unreal"]                                         |
+| `engine_path`      | string  | **required**      | Unreal Engine root on the runner (the folder that contains Engine/), e.g. C:/Program Files/Epic Games/UE_5.6 |
+| `engine_version`   | string  | _(empty)_         | Engine version label used in the zip name, e.g. 5.6                                                          |
+| `uplugin`          | string  | _(empty)_         | Path to the .uplugin relative to the repo root (empty = the first .uplugin found)                            |
+| `target_platforms` | string  | `Win64`           | BuildPlugin -TargetPlatforms value, '+' separated (e.g. Win64+Linux)                                         |
+| `extra_args`       | string  | _(empty)_         | Extra arguments appended to the BuildPlugin command                                                          |
+| `lfs`              | boolean | `false`           | Fetch Git LFS files                                                                                          |
+| `github_release`   | boolean | `true`            | Attach the zip to the GitHub Release of the tag (needs the gh CLI on the runner)                             |
+| `dry_run`          | boolean | `false`           | Build and zip, but do not touch the GitHub Release                                                           |
 
 ## Notes
 

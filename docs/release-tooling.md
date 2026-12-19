@@ -57,7 +57,7 @@ The full inputs and outputs are in the [Actions reference](actions.md).
 ```yaml
 jobs:
   check:
-    uses: KMM-ZONE/open-flows/.github/workflows/check-version.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/check-version.yml@v1
     with:
       version_file: pubspec.yaml
 
@@ -66,7 +66,7 @@ jobs:
     if: needs.check.outputs.bumped == 'true'
     permissions:
       contents: write
-    uses: KMM-ZONE/open-flows/.github/workflows/create-release.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/create-release.yml@v1
     with:
       version: ${{ needs.check.outputs.version }}
       version_file: pubspec.yaml
@@ -85,7 +85,7 @@ jobs:
   manage:
     permissions:
       contents: write
-    uses: KMM-ZONE/open-flows/.github/workflows/manage-tag.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/manage-tag.yml@v1
     with:
       operation: delete-tag
       tag: v1.2.3
@@ -115,10 +115,10 @@ jobs:
           fetch-depth: 0
 
       - id: version
-        uses: KMM-ZONE/open-flows/actions/check-version@v1
+        uses: kmm-zone/open-flows/actions/check-version@v1
 
       - if: steps.version.outputs.bumped == 'true'
-        uses: KMM-ZONE/open-flows/actions/create-release@v1
+        uses: kmm-zone/open-flows/actions/create-release@v1
         with:
           version: ${{ steps.version.outputs.version }}
 ```
@@ -136,7 +136,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: KMM-ZONE/open-flows/actions/check-version@v1
+      - uses: kmm-zone/open-flows/actions/check-version@v1
         with:
           require-bump: true
 ```

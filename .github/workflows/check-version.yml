@@ -60,7 +60,7 @@ jobs:
 
       - name: Compare version using the local action
         id: local_check
-        if: ${{ github.repository == 'KMM-ZONE/open-flows' }}
+        if: ${{ github.repository == 'kmm-zone/open-flows' }}
         uses: ./actions/check-version
         with:
           version-file: ${{ inputs.version_file }}
@@ -69,8 +69,8 @@ jobs:
 
       - name: Compare version using the published action
         id: published_check
-        if: ${{ github.repository != 'KMM-ZONE/open-flows' }}
-        uses: KMM-ZONE/open-flows/actions/check-version@v1.3.4
+        if: ${{ github.repository != 'kmm-zone/open-flows' }}
+        uses: kmm-zone/open-flows/actions/check-version@v1.3.4
         with:
           version-file: ${{ inputs.version_file }}
           tag-prefix: ${{ inputs.tag_prefix }}

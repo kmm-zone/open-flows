@@ -31,7 +31,7 @@ if [ "$(bash "$U" --show)" = "$CUR" ]; then ok "--show matches VERSION"; else ba
 echo "• set $V_A"
 t "--v=$V_A" 0 bash "$U" --v="$V_A"
 if [ "$(cat "$WORK/VERSION")" = "$V_A" ]; then ok "VERSION file written"; else bad "VERSION file"; fi
-BADREFS="$(grep -rhoE 'KMM-ZONE/open-flows/actions/[a-z0-9-]+@v[0-9][^ ]*' "$WORK/.github/workflows" | grep -vxE ".*@v${V_A//./\\.}" || true)"
+BADREFS="$(grep -rhoE 'kmm-zone/open-flows/actions/[a-z0-9-]+@v[0-9][^ ]*' "$WORK/.github/workflows" | grep -vxE ".*@v${V_A//./\\.}" || true)"
 if [ -z "$BADREFS" ]; then ok "every workflow action ref is @v$V_A"; else bad "workflow refs not all v$V_A"; echo "$BADREFS" | head -3; fi
 if has .github/workflows "actions/[a-z-]+@v${CUR//./\\.}([^0-9A-Za-z.+-]|\$)"; then bad "stale @v$CUR ref left in workflows"; else ok "no stale refs in workflows"; fi
 if has README.md "${NPM_REF}@v${M1}([^0-9.]|\$)"; then ok "README major alias moved to @v$M1"; else bad "README alias not v$M1"; fi
@@ -40,7 +40,7 @@ t "idempotent: same version again" 0 bash "$U" --v="$V_A"
 
 echo "• exact references in prose are not touched"
 # shellcheck disable=SC2016 # the backticks are literal markdown
-printf '\nPin exactly with `KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v0.0.7` or follow the alias `KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v%s`.\n' "$M1" >> "$WORK/README.md"
+printf '\nPin exactly with `kmm-zone/open-flows/.github/workflows/publish-npm.yml@v0.0.7` or follow the alias `kmm-zone/open-flows/.github/workflows/publish-npm.yml@v%s`.\n' "$M1" >> "$WORK/README.md"
 t "--v=$V_B" 0 bash "$U" --v="$V_B"
 if has README.md 'publish-npm\.yml@v0\.0\.7'; then ok "@v0.0.7 left alone"; else bad "exact ref was rewritten"; fi
 
@@ -76,7 +76,7 @@ stable; echo "not-a-version" > "$WORK/VERSION"
 t "garbage VERSION -> fail" 1 bash "$U" --check
 stable; mkdir -p "$WORK/docs"
 # shellcheck disable=SC2016 # the backticks are literal markdown
-printf 'See `KMM-ZONE/open-flows/actions/verify-tag@v97`.\n' > "$WORK/docs/extra.md"
+printf 'See `kmm-zone/open-flows/actions/verify-tag@v97`.\n' > "$WORK/docs/extra.md"
 t "stale alias in a docs/ page -> fail" 1 bash "$U" --check
 
 rm -rf "$TMP"

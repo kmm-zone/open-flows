@@ -6,8 +6,8 @@
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
+| Secret                 | Required                |
+| ---------------------- | ----------------------- |
 | `CARGO_REGISTRY_TOKEN` | yes (not for `dry_run`) |
 
 ## Caller workflow
@@ -22,7 +22,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-cargo.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-cargo.yml@v1
     with:
       run_clippy: true
       test_args: --all-features
@@ -35,12 +35,12 @@ Workspace with dependent crates – publish them in order, one job each:
 ```yaml
 jobs:
   core:
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-cargo.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-cargo.yml@v1
     with: { package: my-core }
     secrets: { CARGO_REGISTRY_TOKEN: "${{ secrets.CARGO_REGISTRY_TOKEN }}" }
   cli:
     needs: core
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-cargo.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-cargo.yml@v1
     with: { package: my-cli }
     secrets: { CARGO_REGISTRY_TOKEN: "${{ secrets.CARGO_REGISTRY_TOKEN }}" }
 ```
@@ -49,15 +49,15 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `toolchain` | string | `stable` | Rust toolchain (stable, beta, nightly, 1.85, ...) |
-| `package` | string | *(empty)* | Crate to publish from a workspace (cargo -p). Empty = the only/first package |
-| `run_tests` | boolean | `true` | Run `cargo test` |
-| `test_args` | string | *(empty)* | Extra arguments for `cargo test`, e.g. --all-features |
-| `run_clippy` | boolean | `false` | Run `cargo clippy -- -D warnings` |
-| `allow_dirty` | boolean | `false` | Pass --allow-dirty to cargo publish (needed when Cargo.lock is generated and not committed) |
-| `dry_run` | boolean | `false` | Run `cargo publish --dry-run` instead of publishing |
+| Input         | Type    | Default   | Description                                                                                 |
+| ------------- | ------- | --------- | ------------------------------------------------------------------------------------------- |
+| `toolchain`   | string  | `stable`  | Rust toolchain (stable, beta, nightly, 1.85, ...)                                           |
+| `package`     | string  | _(empty)_ | Crate to publish from a workspace (cargo -p). Empty = the only/first package                |
+| `run_tests`   | boolean | `true`    | Run `cargo test`                                                                            |
+| `test_args`   | string  | _(empty)_ | Extra arguments for `cargo test`, e.g. --all-features                                       |
+| `run_clippy`  | boolean | `false`   | Run `cargo clippy -- -D warnings`                                                           |
+| `allow_dirty` | boolean | `false`   | Pass --allow-dirty to cargo publish (needed when Cargo.lock is generated and not committed) |
+| `dry_run`     | boolean | `false`   | Run `cargo publish --dry-run` instead of publishing                                         |
 
 ## Notes
 

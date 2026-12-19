@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-flutter.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-flutter.yml@v1
     with:
       flutter_channel: stable
       check_format: true
@@ -39,7 +39,7 @@ on:
 jobs:
   publish:
     permissions: { contents: read, id-token: write }
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-flutter.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-flutter.yml@v1
     with:
       working_directory: packages/my_pkg
       tag_prefix: "my_pkg-v"
@@ -49,18 +49,18 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input             | Type    | Default         | Description                                                                                                    |
-| ----------------- | ------- | --------------- | -------------------------------------------------------------------------------------------------------------- |
-| `flutter_version` | string  | _(empty)_       | Flutter SDK version, e.g. 3.38.1 (empty = latest of the channel)                                               |
-| `flutter_channel` | string  | `stable`        | Flutter channel                                                                                                |
-| `dart_only`       | boolean | `false`         | Pure Dart package: use the Dart SDK (dart analyze / dart test) instead of Flutter                              |
-| `runner`          | string  | `ubuntu-26.04`  | Runner label. Use macos-latest if the package needs Xcode tooling                                              |
-| `check_format`    | boolean | `false`         | Fail if `dart format` would change the folders listed in format_paths                                          |
-| `format_paths`    | string  | `lib test`      | Space-separated folders checked by `dart format` (folders that do not exist are skipped)                       |
-| `run_analyze`     | boolean | `true`          | Run static analysis                                                                                            |
-| `analyze_paths`   | string  | _(empty)_       | Space-separated paths for the analyzer, e.g. `lib test` (empty = the whole package; missing paths are skipped) |
-| `run_tests`       | boolean | `true`          | Run tests (skipped automatically when there is no test/ directory)                                             |
-| `dry_run`         | boolean | `false`         | Run everything except the final upload (uses `pub publish --dry-run`)                                          |
+| Input             | Type    | Default        | Description                                                                                                    |
+| ----------------- | ------- | -------------- | -------------------------------------------------------------------------------------------------------------- |
+| `flutter_version` | string  | _(empty)_      | Flutter SDK version, e.g. 3.38.1 (empty = latest of the channel)                                               |
+| `flutter_channel` | string  | `stable`       | Flutter channel                                                                                                |
+| `dart_only`       | boolean | `false`        | Pure Dart package: use the Dart SDK (dart analyze / dart test) instead of Flutter                              |
+| `runner`          | string  | `ubuntu-26.04` | Runner label. Use macos-latest if the package needs Xcode tooling                                              |
+| `check_format`    | boolean | `false`        | Fail if `dart format` would change the folders listed in format_paths                                          |
+| `format_paths`    | string  | `lib test`     | Space-separated folders checked by `dart format` (folders that do not exist are skipped)                       |
+| `run_analyze`     | boolean | `true`         | Run static analysis                                                                                            |
+| `analyze_paths`   | string  | _(empty)_      | Space-separated paths for the analyzer, e.g. `lib test` (empty = the whole package; missing paths are skipped) |
+| `run_tests`       | boolean | `true`         | Run tests (skipped automatically when there is no test/ directory)                                             |
+| `dry_run`         | boolean | `false`        | Run everything except the final upload (uses `pub publish --dry-run`)                                          |
 
 ## Notes
 
@@ -105,7 +105,7 @@ jobs:
           fetch-depth: 0
 
       - id: version
-        uses: KMM-ZONE/open-flows/actions/check-version@v1
+        uses: kmm-zone/open-flows/actions/check-version@v1
         with:
           version-file: pubspec.yaml
 
@@ -131,7 +131,7 @@ jobs:
 
       - name: Create the GitHub Release
         if: steps.version.outputs.bumped == 'true'
-        uses: KMM-ZONE/open-flows/actions/github-release@v1
+        uses: kmm-zone/open-flows/actions/github-release@v1
         with:
           tag: ${{ steps.version.outputs.tag }}
           version: ${{ steps.version.outputs.version }}

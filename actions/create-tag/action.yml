@@ -1,6 +1,6 @@
 name: Create git tag
 description: Creates a lightweight git tag on a commit using the GitHub API.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   tag:

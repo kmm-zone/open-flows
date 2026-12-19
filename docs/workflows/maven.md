@@ -72,10 +72,10 @@
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
+| Secret                                             | Required                |
+| -------------------------------------------------- | ----------------------- |
 | `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` | yes (not for `dry_run`) |
-| `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE` | yes (not for `dry_run`) |
+| `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`                | yes (not for `dry_run`) |
 
 ## Caller workflow
 
@@ -89,7 +89,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-maven.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-maven.yml@v1
     with:
       java_version: "17"
     secrets:
@@ -103,15 +103,15 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `java_version` | string | `17` | JDK version |
-| `java_distribution` | string | `temurin` | JDK distribution (temurin, zulu, corretto, ...) |
-| `profiles` | string | `release` | Maven profile(s) activated for the deploy, comma separated (empty = none) |
-| `server_id` | string | `central` | `<server><id>` in settings.xml that receives the credentials (must match your pom) |
-| `run_tests` | boolean | `true` | Run `mvn verify` before deploying (the deploy itself then skips tests) |
-| `maven_args` | string | *(empty)* | Extra arguments appended to the deploy command |
-| `dry_run` | boolean | `false` | Run `mvn verify` with signing disabled, but do not deploy |
+| Input               | Type    | Default   | Description                                                                        |
+| ------------------- | ------- | --------- | ---------------------------------------------------------------------------------- |
+| `java_version`      | string  | `17`      | JDK version                                                                        |
+| `java_distribution` | string  | `temurin` | JDK distribution (temurin, zulu, corretto, ...)                                    |
+| `profiles`          | string  | `release` | Maven profile(s) activated for the deploy, comma separated (empty = none)          |
+| `server_id`         | string  | `central` | `<server><id>` in settings.xml that receives the credentials (must match your pom) |
+| `run_tests`         | boolean | `true`    | Run `mvn verify` before deploying (the deploy itself then skips tests)             |
+| `maven_args`        | string  | _(empty)_ | Extra arguments appended to the deploy command                                     |
+| `dry_run`           | boolean | `false`   | Run `mvn verify` with signing disabled, but do not deploy                          |
 
 ## Notes
 

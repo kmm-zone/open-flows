@@ -1,6 +1,6 @@
 name: Set up Node.js project
 description: Enables corepack for yarn/pnpm, installs Node.js with optional dependency caching and registry auth.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   node-version:

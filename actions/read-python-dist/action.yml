@@ -2,7 +2,7 @@ name: Read Python distribution
 description: >-
   Reads name and version from the built sdist (or wheel), so static and dynamic versions
   (setuptools_scm, hatch-vcs, ...) are both handled.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   directory:

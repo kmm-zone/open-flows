@@ -10,8 +10,8 @@ Before deploying it checks that the plugin header `Version:` equals the tag **an
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
+| Secret                         | Required                |
+| ------------------------------ | ----------------------- |
 | `SVN_USERNAME`, `SVN_PASSWORD` | yes (not for `dry_run`) |
 
 ## Caller workflow
@@ -26,7 +26,7 @@ jobs:
   deploy:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-wordpress.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-wordpress.yml@v1
     with:
       slug: my-plugin
       build_command: composer install --no-dev --optimize-autoloader && npm ci && npm run build
@@ -39,16 +39,16 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs); `working_directory` does not apply – the plugin must be in the repository root.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `slug` | string | *(empty)* | Plugin slug on WordPress.org (empty = repository name) |
-| `plugin_file` | string | *(empty)* | Main plugin file holding the 'Version:' header (empty = `<slug>`.php) |
-| `build_command` | string | *(empty)* | Optional build command run before deploying (e.g. 'composer install --no-dev && npm ci && npm run build') |
-| `node_version` | string | `24` | Node.js version (only set up when build_command is not empty) |
-| `php_version` | string | `8.3` | PHP version (only set up when build_command is not empty) |
-| `assets_dir` | string | `.wordpress-org` | Directory with wordpress.org assets (banners, icons, screenshots) |
-| `generate_zip` | boolean | `true` | Also build a plugin zip and keep it as a workflow artifact |
-| `dry_run` | boolean | `false` | Run the deploy action in DRY_RUN mode (nothing is committed to SVN) |
+| Input           | Type    | Default          | Description                                                                                               |
+| --------------- | ------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
+| `slug`          | string  | _(empty)_        | Plugin slug on WordPress.org (empty = repository name)                                                    |
+| `plugin_file`   | string  | _(empty)_        | Main plugin file holding the 'Version:' header (empty = `<slug>`.php)                                     |
+| `build_command` | string  | _(empty)_        | Optional build command run before deploying (e.g. 'composer install --no-dev && npm ci && npm run build') |
+| `node_version`  | string  | `24`             | Node.js version (only set up when build_command is not empty)                                             |
+| `php_version`   | string  | `8.3`            | PHP version (only set up when build_command is not empty)                                                 |
+| `assets_dir`    | string  | `.wordpress-org` | Directory with wordpress.org assets (banners, icons, screenshots)                                         |
+| `generate_zip`  | boolean | `true`           | Also build a plugin zip and keep it as a workflow artifact                                                |
+| `dry_run`       | boolean | `false`          | Run the deploy action in DRY_RUN mode (nothing is committed to SVN)                                       |
 
 ## Notes
 

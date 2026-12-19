@@ -23,7 +23,7 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-go.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-go.yml@v1
     with:
       test_args: -race ./...
 ```
@@ -37,7 +37,7 @@ on:
 jobs:
   release:
     permissions: { contents: write }
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-go.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-go.yml@v1
     with:
       working_directory: tools
       tag_prefix: "tools/"
@@ -45,19 +45,19 @@ jobs:
 
 ## Inputs
 
-Plus the [common inputs](../conventions.md#common-inputs); `verify_tag` and `skip_if_published` do not apply – the tag *is* the version.
+Plus the [common inputs](../conventions.md#common-inputs); `verify_tag` and `skip_if_published` do not apply – the tag _is_ the version.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `go_version` | string | *(empty)* | Go version (empty = the version in go.mod) |
-| `tag` | string | *(empty)* | Existing tag to release (for workflow_dispatch). Empty = the tag that triggered the run |
-| `tag_prefix` | string | *(empty)* | Text before the 'v' in the tag. Empty for v1.2.3; 'sub/dir/' for sub-module tags like sub/dir/v1.2.3 |
-| `run_vet` | boolean | `true` | Run `go vet` |
-| `run_tests` | boolean | `true` | Run `go test` |
-| `test_args` | string | `./...` | Arguments for `go test` |
-| `warm_proxy` | boolean | `true` | Request the new version from proxy.golang.org so it is indexed right away |
-| `github_release` | boolean | `true` | Create a GitHub Release with generated notes (skipped when it already exists) |
-| `dry_run` | boolean | `false` | Validate, vet and test only |
+| Input            | Type    | Default   | Description                                                                                          |
+| ---------------- | ------- | --------- | ---------------------------------------------------------------------------------------------------- |
+| `go_version`     | string  | _(empty)_ | Go version (empty = the version in go.mod)                                                           |
+| `tag`            | string  | _(empty)_ | Existing tag to release (for workflow_dispatch). Empty = the tag that triggered the run              |
+| `tag_prefix`     | string  | _(empty)_ | Text before the 'v' in the tag. Empty for v1.2.3; 'sub/dir/' for sub-module tags like sub/dir/v1.2.3 |
+| `run_vet`        | boolean | `true`    | Run `go vet`                                                                                         |
+| `run_tests`      | boolean | `true`    | Run `go test`                                                                                        |
+| `test_args`      | string  | `./...`   | Arguments for `go test`                                                                              |
+| `warm_proxy`     | boolean | `true`    | Request the new version from proxy.golang.org so it is indexed right away                            |
+| `github_release` | boolean | `true`    | Create a GitHub Release with generated notes (skipped when it already exists)                        |
+| `dry_run`        | boolean | `false`   | Validate, vet and test only                                                                          |
 
 ## Notes
 

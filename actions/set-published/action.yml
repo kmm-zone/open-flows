@@ -2,7 +2,7 @@ name: Set published output
 description: >-
   Sets published=true when any of the given step outcomes is success.
   Call it with an always() condition so it also runs after failures.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   outcomes:

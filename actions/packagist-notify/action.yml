@@ -1,6 +1,6 @@
 name: Notify Packagist
 description: Asks Packagist to re-crawl a repository so a new git tag shows up immediately.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   username:

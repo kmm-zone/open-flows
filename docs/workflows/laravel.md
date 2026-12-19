@@ -2,7 +2,7 @@
 
 [← README](../../README.md) · [Documentation index](../README.md)
 
-**Workflow:** `publish-laravel.yml` · **Publishes to:** Packagist · **Auth:** `PACKAGIST_USERNAME` + `PACKAGIST_API_TOKEN` *(optional)*
+**Workflow:** `publish-laravel.yml` · **Publishes to:** Packagist · **Auth:** `PACKAGIST_USERNAME` + `PACKAGIST_API_TOKEN` _(optional)_
 
 Same publishing as [PHP / Composer](php.md), preceded by a **PHP × Laravel test matrix** using [Orchestra Testbench](https://packages.tools/testbench). The publish job runs only when every matrix entry passes.
 
@@ -18,7 +18,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-laravel.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-laravel.yml@v1
     with:
       matrix: >-
         [{"php":"8.3","laravel":"11.*","testbench":"9.*"},
@@ -32,15 +32,15 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs); `skip_if_published` and `working_directory` behave as in Composer.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `matrix` | string | `[{"php":"8.3","laravel":"11.*","testbench":"9.*"},{"php":"8.4","laravel":"12.*","testbench":"10.*"}]` | JSON array of {"php","laravel","testbench"} combinations to test |
-| `php_extensions` | string | `dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, intl, gd, exif, iconv` | Comma separated PHP extensions for setup-php |
-| `publish_php_version` | string | `8.4` | PHP version for the publish job |
-| `run_tests` | boolean | `true` | Run the matrix tests |
-| `test_command` | string | *(empty)* | Test command. Empty = vendor/bin/pest if present, else vendor/bin/phpunit |
-| `package_url` | string | *(empty)* | Repository URL registered on Packagist (empty = this repository on GitHub) |
-| `dry_run` | boolean | `false` | Validate and test only; do not notify Packagist |
+| Input                 | Type    | Default                                                                                                | Description                                                                |
+| --------------------- | ------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `matrix`              | string  | `[{"php":"8.3","laravel":"11.*","testbench":"9.*"},{"php":"8.4","laravel":"12.*","testbench":"10.*"}]` | JSON array of {"php","laravel","testbench"} combinations to test           |
+| `php_extensions`      | string  | `dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, intl, gd, exif, iconv`      | Comma separated PHP extensions for setup-php                               |
+| `publish_php_version` | string  | `8.4`                                                                                                  | PHP version for the publish job                                            |
+| `run_tests`           | boolean | `true`                                                                                                 | Run the matrix tests                                                       |
+| `test_command`        | string  | _(empty)_                                                                                              | Test command. Empty = vendor/bin/pest if present, else vendor/bin/phpunit  |
+| `package_url`         | string  | _(empty)_                                                                                              | Repository URL registered on Packagist (empty = this repository on GitHub) |
+| `dry_run`             | boolean | `false`                                                                                                | Validate and test only; do not notify Packagist                            |
 
 ## Notes
 

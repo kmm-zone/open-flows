@@ -7,14 +7,14 @@
 #
 # What "everywhere" means:
 #   1. VERSION                                                    -> 2.0.1
-#   2. .github/workflows/*.yml   KMM-ZONE/open-flows/actions/<name>@v1.0.0   -> @v2.0.1   (exact version)
-#   3. README.md / *.md          KMM-ZONE/open-flows/...@v1                  -> @v2       (major alias; skipped for pre-releases)
+#   2. .github/workflows/*.yml   kmm-zone/open-flows/actions/<name>@v1.0.0   -> @v2.0.1   (exact version)
+#   3. README.md / *.md          kmm-zone/open-flows/...@v1                  -> @v2       (major alias; skipped for pre-releases)
 #
 # Options:  --dry-run  show what would change      --force  allow a lower version than the current one
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REPO="KMM-ZONE/open-flows"
+REPO="kmm-zone/open-flows"
 SEMVER_RE='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$'
 export LC_ALL=C
 

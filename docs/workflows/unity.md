@@ -10,10 +10,10 @@ What it does: reads the UPM `package.json`, verifies the tag, optionally runs Un
 
 ## Secrets
 
-| Secret | Required |
-| --- | --- |
-| `NPM_TOKEN` | when `publish_npm: true` |
-| `NUGET_API_KEY` | when `publish_nuget: true` |
+| Secret                                                                         | Required                    |
+| ------------------------------------------------------------------------------ | --------------------------- |
+| `NPM_TOKEN`                                                                    | when `publish_npm: true`    |
+| `NUGET_API_KEY`                                                                | when `publish_nuget: true`  |
 | `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD` (`UNITY_SERIAL` for Plus/Pro) | only when `run_tests: true` |
 
 ## Caller workflow
@@ -28,7 +28,7 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-unity.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-unity.yml@v1
     with:
       package_path: Packages/com.company.tools
       project_path: TestProject
@@ -46,23 +46,23 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs); `skip_if_published` and `working_directory` do not apply.
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `package_path` | string | `.` | Folder containing the UPM package.json (e.g. . or Packages/com.company.pkg) |
-| `project_path` | string | `.` | Unity project used to run tests (a test project that references the package) |
-| `unity_version` | string | `auto` | Unity version, or 'auto' to read ProjectSettings/ProjectVersion.txt |
-| `lfs` | boolean | `false` | Fetch Git LFS files |
-| `run_tests` | boolean | `false` | Run Unity tests with game-ci (needs the UNITY_* secrets) |
-| `test_mode` | string | `all` | editmode \| playmode \| all |
-| `publish_npm` | boolean | `false` | Publish the UPM package to an npm registry (scoped registry for the Unity Package Manager) |
-| `npm_registry` | string | `https://registry.npmjs.org` | npm registry URL |
-| `npm_access` | string | `public` | npm access: public \| restricted |
-| `publish_nuget` | boolean | `false` | Pack nuget_project and push it to NuGet |
-| `nuget_project` | string | *(empty)* | Path to the .csproj to pack for NuGet (required when publish_nuget is true) |
-| `nuget_source` | string | `https://api.nuget.org/v3/index.json` | NuGet push source URL |
-| `dotnet_version` | string | `9.0.x` | .NET SDK used for NuGet packing |
-| `github_release` | boolean | `true` | Create a GitHub Release and attach the .tgz (and .nupkg) |
-| `dry_run` | boolean | `false` | Test and pack only; nothing is published or released |
+| Input            | Type    | Default                               | Description                                                                                |
+| ---------------- | ------- | ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `package_path`   | string  | `.`                                   | Folder containing the UPM package.json (e.g. . or Packages/com.company.pkg)                |
+| `project_path`   | string  | `.`                                   | Unity project used to run tests (a test project that references the package)               |
+| `unity_version`  | string  | `auto`                                | Unity version, or 'auto' to read ProjectSettings/ProjectVersion.txt                        |
+| `lfs`            | boolean | `false`                               | Fetch Git LFS files                                                                        |
+| `run_tests`      | boolean | `false`                               | Run Unity tests with game-ci (needs the UNITY\_\* secrets)                                 |
+| `test_mode`      | string  | `all`                                 | editmode \| playmode \| all                                                                |
+| `publish_npm`    | boolean | `false`                               | Publish the UPM package to an npm registry (scoped registry for the Unity Package Manager) |
+| `npm_registry`   | string  | `https://registry.npmjs.org`          | npm registry URL                                                                           |
+| `npm_access`     | string  | `public`                              | npm access: public \| restricted                                                           |
+| `publish_nuget`  | boolean | `false`                               | Pack nuget_project and push it to NuGet                                                    |
+| `nuget_project`  | string  | _(empty)_                             | Path to the .csproj to pack for NuGet (required when publish_nuget is true)                |
+| `nuget_source`   | string  | `https://api.nuget.org/v3/index.json` | NuGet push source URL                                                                      |
+| `dotnet_version` | string  | `9.0.x`                               | .NET SDK used for NuGet packing                                                            |
+| `github_release` | boolean | `true`                                | Create a GitHub Release and attach the .tgz (and .nupkg)                                   |
+| `dry_run`        | boolean | `false`                               | Test and pack only; nothing is published or released                                       |
 
 ## Notes
 

@@ -6,9 +6,9 @@
 
 ## Secrets
 
-| Secret | Required | Notes |
-| --- | --- | --- |
-| `NUGET_API_KEY` | yes (not for `dry_run`) | Scope *Push*; glob pattern must cover your package ids |
+| Secret          | Required                | Notes                                                  |
+| --------------- | ----------------------- | ------------------------------------------------------ |
+| `NUGET_API_KEY` | yes (not for `dry_run`) | Scope _Push_; glob pattern must cover your package ids |
 
 ## Caller workflow
 
@@ -22,12 +22,12 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-dotnet.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-dotnet.yml@v1
     with:
       dotnet_version: |
         8.0.x
         10.0.x
-      version_from_tag: true      # tag v1.2.3 -> package version 1.2.3
+      version_from_tag: true # tag v1.2.3 -> package version 1.2.3
     secrets:
       NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
 ```
@@ -36,16 +36,16 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `dotnet_version` | string | `10.0.x` | SDK version(s), one per line, e.g. '8.0.x' or '9.0.x' + newline + '10.0.x' |
-| `project` | string | *(empty)* | Solution or project to restore/build/test/pack (empty = the one in working_directory) |
-| `configuration` | string | `Release` | Build configuration |
-| `version_from_tag` | boolean | `false` | On tag pushes, build and pack with -p:Version=`<tag without prefix>` (no version in the csproj needed) |
-| `run_tests` | boolean | `true` | Run `dotnet test` |
-| `test_args` | string | *(empty)* | Extra arguments for `dotnet test` |
-| `nuget_source` | string | `https://api.nuget.org/v3/index.json` | NuGet push source URL |
-| `dry_run` | boolean | `false` | Build, test and pack, but do not push |
+| Input              | Type    | Default                               | Description                                                                                            |
+| ------------------ | ------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `dotnet_version`   | string  | `10.0.x`                              | SDK version(s), one per line, e.g. '8.0.x' or '9.0.x' + newline + '10.0.x'                             |
+| `project`          | string  | _(empty)_                             | Solution or project to restore/build/test/pack (empty = the one in working_directory)                  |
+| `configuration`    | string  | `Release`                             | Build configuration                                                                                    |
+| `version_from_tag` | boolean | `false`                               | On tag pushes, build and pack with -p:Version=`<tag without prefix>` (no version in the csproj needed) |
+| `run_tests`        | boolean | `true`                                | Run `dotnet test`                                                                                      |
+| `test_args`        | string  | _(empty)_                             | Extra arguments for `dotnet test`                                                                      |
+| `nuget_source`     | string  | `https://api.nuget.org/v3/index.json` | NuGet push source URL                                                                                  |
+| `dry_run`          | boolean | `false`                               | Build, test and pack, but do not push                                                                  |
 
 ## Notes
 

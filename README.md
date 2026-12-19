@@ -5,11 +5,11 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/KMM-ZONE/open-flows/releases"><img src="https://img.shields.io/github/v/release/KMM-ZONE/open-flows?label=release" alt="Release"></a>
-  <a href="https://github.com/KMM-ZONE/open-flows/actions/workflows/lint.yml"><img src="https://github.com/KMM-ZONE/open-flows/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
+  <a href="https://github.com/kmm-zone/open-flows/releases"><img src="https://img.shields.io/github/v/release/kmm-zone/open-flows?label=release" alt="Release"></a>
+  <a href="https://github.com/kmm-zone/open-flows/actions/workflows/lint.yml"><img src="https://github.com/kmm-zone/open-flows/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
 </p>
 
-**Open Flows** is the public collection of reusable GitHub Actions workflows and composite actions maintained by **[KMM-ZONE](https://kmm.zone)** (kmm.zone).
+**Open Flows** is the public collection of reusable GitHub Actions workflows and composite actions maintained by **[kmm-zone](https://kmm.zone)** (kmm.zone).
 Anyone can call them from any repository – public or private – with a few lines of YAML, instead of copying a 100-line pipeline into every project.
 
 - 📦 **Publishing workflows** – one per ecosystem (**17 ecosystems, 18 workflows**), identical inputs and outputs everywhere
@@ -21,7 +21,7 @@ Anyone can call them from any repository – public or private – with a few li
 - 🔔 **Update notices** – a note in the job summary when a newer release exists, so nobody has to watch this repository ([`inform_new_version`](docs/update-notices.md))
 - 📌 Always current: GitHub's own `actions/*` use the latest major tag, third-party actions are pinned to commit SHAs, and Dependabot checks both daily
 
-**Using it:** call a workflow as `KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1` or an action as `KMM-ZONE/open-flows/actions/verify-tag@v1`. The `@v1` alias follows every compatible update; `@v1.2.3` or a full commit SHA is fully reproducible. See [Releasing this repository](docs/releasing.md#releasing-this-repository) for how versions are produced.
+**Using it:** call a workflow as `kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1` or an action as `kmm-zone/open-flows/actions/verify-tag@v1`. The `@v1` alias follows every compatible update; `@v1.2.3` or a full commit SHA is fully reproducible. See [Releasing this repository](docs/releasing.md#releasing-this-repository) for how versions are produced.
 
 ## Documentation
 
@@ -58,7 +58,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # only needed by npm / React Native / Electron / Flutter
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     secrets:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
@@ -103,4 +103,4 @@ The workflow verifies that tag `v1.2.3` equals the manifest version `1.2.3`, run
 
 ## License and contact
 
-Maintained by [KMM-ZONE](https://kmm.zone). Questions and ideas: open an issue on this repository.
+Maintained by [kmm-zone](https://kmm.zone). Questions and ideas: open an issue on this repository.

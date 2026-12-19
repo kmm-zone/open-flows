@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
       id-token: write # required by GitHub when provenance is enabled
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     with:
       node_version: "24"
       package_manager: pnpm # npm | yarn | pnpm
@@ -41,7 +41,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     with:
       publish_to_github: true
     secrets:

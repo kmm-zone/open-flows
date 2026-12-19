@@ -3,7 +3,7 @@
 
   * each action is a kebab-case folder with a valid composite action.yml
   * every `run:` step declares `shell: bash` and contains no ${{ }} expression (put values in env:)
-  * every `uses: KMM-ZONE/open-flows/actions/<name>@...` / `./actions/<name>` call passes only declared inputs,
+  * every `uses: kmm-zone/open-flows/actions/<name>@...` / `./actions/<name>` call passes only declared inputs,
     passes all required inputs, and reads only declared outputs
   * actions are leaves: they never call other actions of this repository
   * (if shellcheck is installed) every script in actions and workflows passes shellcheck at style level
@@ -14,7 +14,7 @@ import glob, os, re, shutil, subprocess, sys
 import yaml
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-REMOTE = re.compile(r"^KMM-ZONE/open-flows/actions/([a-z0-9-]+)@v[0-9][0-9A-Za-z.+-]*$")
+REMOTE = re.compile(r"^kmm-zone/open-flows/actions/([a-z0-9-]+)@v[0-9][0-9A-Za-z.+-]*$")
 LOCAL = re.compile(r"^\./actions/([a-z0-9-]+)$")
 errors = []
 
@@ -39,7 +39,7 @@ for path in sorted(glob.glob(f"{ROOT}/actions/*/action.yml")):
             if step.get("shell") != "bash": err(f"actions/{name}: step {i + 1} needs 'shell: bash'")
             if "${{" in run: err(f"actions/{name}: step {i + 1} has a ${{{{ }}}} expression in its script - pass it through env:")
         uses = step.get("uses", "")
-        if uses.startswith("KMM-ZONE/open-flows") or uses.startswith("./actions/"):
+        if uses.startswith("kmm-zone/open-flows") or uses.startswith("./actions/"):
             err(f"actions/{name}: actions must be leaves but step {i + 1} uses {uses}")
         if uses and "@" in uses and not re.search(r"@(v\d+|[0-9a-f]{40})$", uses) and not uses.startswith("."):
             err(f"actions/{name}: '{uses}' is not pinned to a major tag or commit SHA")
@@ -54,7 +54,7 @@ for wf in sorted(glob.glob(f"{ROOT}/.github/workflows/*.yml")):
             uses = step.get("uses", "")
             m = REMOTE.match(uses) or LOCAL.match(uses)
             if not m:
-                if "KMM-ZONE/open-flows/actions" in uses or uses.startswith("./actions/"):
+                if "kmm-zone/open-flows/actions" in uses or uses.startswith("./actions/"):
                     err(f"{os.path.basename(wf)}: malformed action reference '{uses}'")
                 continue
             calls += 1

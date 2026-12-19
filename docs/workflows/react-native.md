@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-react-native.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-react-native.yml@v1
     with:
       package_manager: yarn
       provenance: true
@@ -33,22 +33,22 @@ jobs:
 
 Plus the [common inputs](../conventions.md#common-inputs).
 
-| Input | Type | Default | Description |
-| --- | --- | --- | --- |
-| `node_version` | string | `24` | Node.js version |
-| `package_manager` | string | `yarn` | Package manager used for installing dependencies: npm \| yarn \| pnpm |
-| `install_directory` | string | `.` | Directory where dependencies are installed (workspace root for monorepos) |
-| `registry_url` | string | `https://registry.npmjs.org` | Registry URL |
-| `access` | string | `public` | Package access: public \| restricted |
-| `dist_tag` | string | *(empty)* | npm dist-tag. Empty = latest, or the pre-release id (1.0.0-beta.1 -> beta, otherwise next) |
-| `provenance` | boolean | `false` | Publish with provenance (public repos only; needs id-token: write in the caller) |
-| `cache` | boolean | `true` | Cache the package manager store (needs a lock file) |
-| `run_typecheck` | boolean | `true` | Run `npm run typecheck` (skipped when the script does not exist) |
-| `run_lint` | boolean | `true` | Run `npm run lint` (skipped when the script does not exist) |
-| `run_tests` | boolean | `true` | Run `npm run test` (skipped when the script does not exist) |
-| `run_build` | boolean | `true` | Run `npm run build` (skipped when the script does not exist) |
-| `publish_command` | string | *(empty)* | Custom publish command (e.g. 'pnpm publish --no-git-checks'). Empty = npm publish |
-| `dry_run` | boolean | `false` | Run everything except the final upload (uses `npm publish --dry-run`) |
+| Input               | Type    | Default                      | Description                                                                                |
+| ------------------- | ------- | ---------------------------- | ------------------------------------------------------------------------------------------ |
+| `node_version`      | string  | `24`                         | Node.js version                                                                            |
+| `package_manager`   | string  | `yarn`                       | Package manager used for installing dependencies: npm \| yarn \| pnpm                      |
+| `install_directory` | string  | `.`                          | Directory where dependencies are installed (workspace root for monorepos)                  |
+| `registry_url`      | string  | `https://registry.npmjs.org` | Registry URL                                                                               |
+| `access`            | string  | `public`                     | Package access: public \| restricted                                                       |
+| `dist_tag`          | string  | _(empty)_                    | npm dist-tag. Empty = latest, or the pre-release id (1.0.0-beta.1 -> beta, otherwise next) |
+| `provenance`        | boolean | `false`                      | Publish with provenance (public repos only; needs id-token: write in the caller)           |
+| `cache`             | boolean | `true`                       | Cache the package manager store (needs a lock file)                                        |
+| `run_typecheck`     | boolean | `true`                       | Run `npm run typecheck` (skipped when the script does not exist)                           |
+| `run_lint`          | boolean | `true`                       | Run `npm run lint` (skipped when the script does not exist)                                |
+| `run_tests`         | boolean | `true`                       | Run `npm run test` (skipped when the script does not exist)                                |
+| `run_build`         | boolean | `true`                       | Run `npm run build` (skipped when the script does not exist)                               |
+| `publish_command`   | string  | _(empty)_                    | Custom publish command (e.g. 'pnpm publish --no-git-checks'). Empty = npm publish          |
+| `dry_run`           | boolean | `false`                      | Run everything except the final upload (uses `npm publish --dry-run`)                      |
 
 ## Notes
 

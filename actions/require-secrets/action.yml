@@ -2,7 +2,7 @@ name: Require secrets
 description: >-
   Fail early with a clear message when a required secret was not passed to the workflow.
   Values are never printed.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   secrets:

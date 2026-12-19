@@ -2,7 +2,7 @@ name: Create release
 description: >-
   Creates the git tag and GitHub Release for a version and keeps the major alias tag (v1) on the newest
   stable release of that major. Run actions/checkout (any depth) first so the repository is available.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   version:

@@ -27,7 +27,7 @@ Every workflow exposes the same two outputs:
 ```yaml
 jobs:
   publish:
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-python.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-python.yml@v1
     secrets:
       PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
 
@@ -89,7 +89,7 @@ on:
 
 jobs:
   publish:
-    uses: KMM-ZONE/open-flows/.github/workflows/publish-npm.yml@v1
+    uses: kmm-zone/open-flows/.github/workflows/publish-npm.yml@v1
     with:
       dry_run: ${{ inputs.dry_run || false }}
     secrets:

@@ -2,7 +2,7 @@
 #   * actions/*       -> latest major tag (actions/checkout@v7)
 #   * other actions   -> commit SHA + "# vX.Y.Z" comment (Dependabot rewrites both)
 #
-# References to this repository's own actions (KMM-ZONE/open-flows/actions/*) are NOT managed by
+# References to this repository's own actions (kmm-zone/open-flows/actions/*) are NOT managed by
 # Dependabot: scripts/update-version.sh keeps them equal to the VERSION file, and the release
 # pipeline refuses to publish when they differ.
 #
@@ -16,8 +16,8 @@ updates:
       interval: daily
     open-pull-requests-limit: 10
     ignore:
-      - dependency-name: "KMM-ZONE/open-flows"
-      - dependency-name: "KMM-ZONE/open-flows/*"
+      - dependency-name: "kmm-zone/open-flows"
+      - dependency-name: "kmm-zone/open-flows/*"
     groups:
       github-actions:
         patterns: ["*"]

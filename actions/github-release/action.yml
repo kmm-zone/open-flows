@@ -2,7 +2,7 @@ name: GitHub release with assets
 description: >-
   Creates a GitHub Release for an existing tag (generated notes, pre-release detection) or,
   when it already exists, just uploads the assets. Safe to call from several jobs at once.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   tag:

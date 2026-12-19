@@ -5,7 +5,7 @@
 The publishing workflows are assembled from small **composite actions** that live in [`actions/`](../actions), one folder per action, named in kebab-case. They are public too: use any of them as a step in your own workflows.
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/verify-tag@v1
+- uses: kmm-zone/open-flows/actions/verify-tag@v1
   with:
     version: 1.2.3
 ```
@@ -18,7 +18,7 @@ The publishing workflows are assembled from small **composite actions** that liv
 | [`delete-tag`](#delete-tag)                           | Deletes a GitHub Release and its associated git tag.                                                                                                                    | manage-tag workflow                                                                                                                                  |
 | [`github-release`](#github-release)                   | Creates a GitHub Release for an existing tag (generated notes, pre-release detection) or, when it already exists, just uploads the assets.                              | electron, go, swift, unity, unreal                                                                                                                   |
 | [`install-node-deps`](#install-node-deps)             | Installs dependencies reproducibly with npm, yarn (classic or berry) or pnpm.                                                                                           | electron, npm, react-native                                                                                                                          |
-| [`new-version-notice`](#new-version-notice)           | Writes a short note to the job summary (never an annotation, never a failure) when a newer release of KMM-ZONE/open-flows than the one this workflow runs is available. | cargo, composer, django, dotnet, electron, flutter, go, gradle, laravel, maven, npm, python, react-native, rubygems, swift, unity, unreal, wordpress |
+| [`new-version-notice`](#new-version-notice)           | Writes a short note to the job summary (never an annotation, never a failure) when a newer release of kmm-zone/open-flows than the one this workflow runs is available. | cargo, composer, django, dotnet, electron, flutter, go, gradle, laravel, maven, npm, python, react-native, rubygems, swift, unity, unreal, wordpress |
 | [`packagist-notify`](#packagist-notify)               | Asks Packagist to re-crawl a repository so a new git tag shows up immediately.                                                                                          | composer, laravel                                                                                                                                    |
 | [`read-npm-package`](#read-npm-package)               | Reads name and version from package.json and works out the npm dist-tag for the release.                                                                                | electron, npm, react-native, unity                                                                                                                   |
 | [`read-python-dist`](#read-python-dist)               | Reads name and version from the built sdist (or wheel), so static and dynamic versions (setuptools_scm, hatch-vcs, ...) are both handled.                               | django, python                                                                                                                                       |
@@ -54,7 +54,7 @@ On tag runs, fail unless the git tag equals tag-prefix + the version (or every v
 | `enabled`    | `true`       | Set to 'false' to turn the check off                             |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/verify-tag@v1
+- uses: kmm-zone/open-flows/actions/verify-tag@v1
   with:
     version: ${{ steps.meta.outputs.version }}
     tag-prefix: v
@@ -71,7 +71,7 @@ Fail early with a clear message when a required secret was not passed to the wor
 | `enabled` | `true`       | Set to 'false' to skip the check (for example on a dry run)                                                |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/require-secrets@v1
+- uses: kmm-zone/open-flows/actions/require-secrets@v1
   with:
     enabled: ${{ !inputs.dry_run }}
     secrets: |
@@ -93,7 +93,7 @@ Sets published=true when any of the given step outcomes is success. Call it with
 ```yaml
 - id: result
   if: always()
-  uses: KMM-ZONE/open-flows/actions/set-published@v1
+  uses: kmm-zone/open-flows/actions/set-published@v1
   with:
     outcomes: ${{ steps.publish.outcome }}
 ```
@@ -117,7 +117,7 @@ Checks whether an exact version of a package is already published, so a re-run c
 
 ```yaml
 - id: exists
-  uses: KMM-ZONE/open-flows/actions/registry-version-exists@v1
+  uses: kmm-zone/open-flows/actions/registry-version-exists@v1
   with:
     registry: pypi
     name: my-package
@@ -144,7 +144,7 @@ Reads name and version from package.json and works out the npm dist-tag for the 
 
 ```yaml
 - id: meta
-  uses: KMM-ZONE/open-flows/actions/read-npm-package@v1
+  uses: kmm-zone/open-flows/actions/read-npm-package@v1
   with:
     directory: packages/ui
 - run: echo "${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }} -> ${{ steps.meta.outputs.dist-tag }}"
@@ -163,7 +163,7 @@ Enables corepack for yarn/pnpm, installs Node.js with optional dependency cachin
 | `install-directory` | `.`       | Folder that holds the lock file                                                         |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/setup-node-project@v1
+- uses: kmm-zone/open-flows/actions/setup-node-project@v1
   with:
     package-manager: pnpm
     registry-url: https://registry.npmjs.org
@@ -179,7 +179,7 @@ Installs dependencies reproducibly with npm, yarn (classic or berry) or pnpm.
 | `directory`       | `.`     | Folder to install in (workspace root for monorepos) |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/install-node-deps@v1
+- uses: kmm-zone/open-flows/actions/install-node-deps@v1
   with:
     package-manager: yarn
 ```
@@ -201,7 +201,7 @@ Reads name and version from the built sdist (or wheel), so static and dynamic ve
 ```yaml
 - run: python -m build
 - id: meta
-  uses: KMM-ZONE/open-flows/actions/read-python-dist@v1
+  uses: kmm-zone/open-flows/actions/read-python-dist@v1
 - run: echo "${{ steps.meta.outputs.name }} ${{ steps.meta.outputs.version }}"
 ```
 
@@ -220,7 +220,7 @@ Asks Packagist to re-crawl a repository so a new git tag shows up immediately.
 | `notified` | 'true' when Packagist accepted the update request |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/packagist-notify@v1
+- uses: kmm-zone/open-flows/actions/packagist-notify@v1
   with:
     username: ${{ secrets.PACKAGIST_USERNAME }}
     token: ${{ secrets.PACKAGIST_API_TOKEN }}
@@ -248,7 +248,7 @@ Creates a GitHub Release for an existing tag (generated notes, pre-release detec
 | `created` | 'true' when this call created the release, 'false' when it already existed |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/github-release@v1
+- uses: kmm-zone/open-flows/actions/github-release@v1
   with:
     tag: ${{ github.ref_name }}
     assets: |
@@ -280,7 +280,7 @@ Reads a plain version file or supported package manifest and compares it with th
   with:
     fetch-depth: 0
 - id: version
-  uses: KMM-ZONE/open-flows/actions/check-version@v1
+  uses: kmm-zone/open-flows/actions/check-version@v1
 - if: steps.version.outputs.bumped == 'true'
   run: echo "ready to release ${{ steps.version.outputs.version }}"
 ```
@@ -307,7 +307,7 @@ Creates the git tag and GitHub Release for a version and keeps the major alias t
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: KMM-ZONE/open-flows/actions/create-release@v1
+- uses: kmm-zone/open-flows/actions/create-release@v1
   with:
     version: 1.2.3
 ```
@@ -318,21 +318,21 @@ Needs `contents: write` on the job. See [Release tooling](release-tooling.md) fo
 
 Creates a lightweight git tag pointing to a commit. Fails if the tag already exists. For a version-checked tag and GitHub Release, use [`create-release`](#create-release).
 
-| Input     | Default               | Description                                        |
-| --------- | --------------------- | -------------------------------------------------- |
-| `tag`     | **required**          | Name of the tag to create                          |
-| `sha`     | `${{ github.sha }}`   | Commit SHA to tag                                  |
-| `dry-run` | `false`               | Only print what would be created                   |
-| `token`   | `${{ github.token }}` | Token with `contents: write`                       |
+| Input     | Default               | Description                      |
+| --------- | --------------------- | -------------------------------- |
+| `tag`     | **required**          | Name of the tag to create        |
+| `sha`     | `${{ github.sha }}`   | Commit SHA to tag                |
+| `dry-run` | `false`               | Only print what would be created |
+| `token`   | `${{ github.token }}` | Token with `contents: write`     |
 
-| Output    | Meaning                                   |
-| --------- | ----------------------------------------- |
-| `tag`     | Tag that was (or would be) created        |
-| `sha`     | Commit SHA the tag points to              |
-| `created` | `'true'` when a tag was created           |
+| Output    | Meaning                            |
+| --------- | ---------------------------------- |
+| `tag`     | Tag that was (or would be) created |
+| `sha`     | Commit SHA the tag points to       |
+| `created` | `'true'` when a tag was created    |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/create-tag@v1
+- uses: kmm-zone/open-flows/actions/create-tag@v1
   with:
     tag: v1.2.3
     sha: ${{ github.sha }}
@@ -342,11 +342,11 @@ Creates a lightweight git tag pointing to a commit. Fails if the tag already exi
 
 Deletes both the GitHub Release and its associated git tag. The release must exist. Use `dry-run` to preview the operation.
 
-| Input     | Default               | Description                                  |
-| --------- | --------------------- | -------------------------------------------- |
-| `tag`     | **required**          | Tag of the release and git ref to delete     |
-| `dry-run` | `false`               | Only print what would be deleted             |
-| `token`   | `${{ github.token }}` | Token with `contents: write`                 |
+| Input     | Default               | Description                              |
+| --------- | --------------------- | ---------------------------------------- |
+| `tag`     | **required**          | Tag of the release and git ref to delete |
+| `dry-run` | `false`               | Only print what would be deleted         |
+| `token`   | `${{ github.token }}` | Token with `contents: write`             |
 
 | Output    | Meaning                                        |
 | --------- | ---------------------------------------------- |
@@ -354,7 +354,7 @@ Deletes both the GitHub Release and its associated git tag. The release must exi
 | `deleted` | `'true'` when the release and tag were deleted |
 
 ```yaml
-- uses: KMM-ZONE/open-flows/actions/delete-tag@v1
+- uses: kmm-zone/open-flows/actions/delete-tag@v1
   with:
     tag: v1.2.3
 ```
@@ -363,19 +363,19 @@ Both actions need `contents: write` on the job. The reusable [`manage-tag.yml`](
 
 ## new-version-notice
 
-Writes a short note to the job summary (never an annotation, never a failure) when a newer release of KMM-ZONE/open-flows than the one this workflow runs is available. If you reference the moving alias (@v1) only a new major version is reported, because patch and minor releases reach you automatically. Run it as the last step of a workflow.
+Writes a short note to the job summary (never an annotation, never a failure) when a newer release of kmm-zone/open-flows than the one this workflow runs is available. If you reference the moving alias (@v1) only a new major version is reported, because patch and minor releases reach you automatically. Run it as the last step of a workflow.
 
 | Input             | Default                                  | Description                                                                                                                                                                                                   |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `level`           | `all`                                    | Which newer releases to mention: none, major-only, major-minor-only or all. An unknown value behaves like all.                                                                                                |
 | `reference`       | `auto`                                   | How the calling workflow references Open Flows: auto (read the caller's workflow file), alias (a major tag such as @v1) or exact (@v1.2.3 or a commit). Aliases are never told about patch or minor releases. |
 | `current-version` | _(empty)_                                | Version this workflow runs (empty = the tag this action was called with, e.g. v1.2.3)                                                                                                                         |
-| `source-url`      | `https://github.com/KMM-ZONE/open-flows` | Repository whose tags are checked for newer releases                                                                                                                                                          |
+| `source-url`      | `https://github.com/kmm-zone/open-flows` | Repository whose tags are checked for newer releases                                                                                                                                                          |
 | `token`           | `${{ github.token }}`                    | Token used to read the caller's own workflow file for reference=auto (needs contents: read)                                                                                                                   |
 
 ```yaml
 - if: always()
-  uses: KMM-ZONE/open-flows/actions/new-version-notice@v1
+  uses: kmm-zone/open-flows/actions/new-version-notice@v1
   with:
     current-version: 1.0.0 # the release you run
     reference: alias # you use @v1: only a new major version is reported

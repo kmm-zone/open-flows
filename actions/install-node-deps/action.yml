@@ -1,6 +1,6 @@
 name: Install Node.js dependencies
 description: Installs dependencies reproducibly with npm, yarn (classic or berry) or pnpm.
-author: KMM-ZONE
+author: kmm-zone
 
 inputs:
   package-manager:
