@@ -9,7 +9,7 @@
   <a href="https://github.com/kmm-zone/open-flows/actions/workflows/lint.yml"><img src="https://github.com/kmm-zone/open-flows/actions/workflows/lint.yml/badge.svg" alt="Lint"></a>
 </p>
 
-**Open Flows** is the public collection of reusable GitHub Actions workflows and composite actions maintained by **[kmm-zone](https://kmm.zone)** (kmm.zone).
+**Open Flows** is the public collection of reusable GitHub Actions workflows and composite actions maintained by **[Zone](https://kmm.zone)** (kmm.zone).
 Anyone can call them from any repository – public or private – with a few lines of YAML, instead of copying a 100-line pipeline into every project.
 
 - 📦 **Publishing workflows** – one per ecosystem (**17 ecosystems, 18 workflows**), identical inputs and outputs everywhere
@@ -103,4 +103,4 @@ The workflow verifies that tag `v1.2.3` equals the manifest version `1.2.3`, run
 
 ## License and contact
 
-Maintained by [kmm-zone](https://kmm.zone). Questions and ideas: open an issue on this repository.
+Maintained by [Zone](https://kmm.zone). Questions and ideas: open an issue on this repository.
